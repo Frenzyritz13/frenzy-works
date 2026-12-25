@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfdfc">
+  <title>Frenzy Works — Makerspace in HSR, Bangalore</title>
+  <meta name="description" content="A shared workbench in HSR, Bangalore for electronics, craft and sound.">
+  <link rel="icon" href="assets/logo-open-bearing-lite.svg" type="image/svg+xml" data-theme-light="assets/logo-open-bearing-lite.svg" data-theme-dark="assets/logo-open-bearing-dark.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gear-material.js"></script>
+  <script defer src="machine.js"></script>
+</head>
+<body>
+  <a class="skip" href="#studio">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Frenzy Works home"><img src="assets/logo-open-bearing-lite.svg" width="34" height="34" alt="" data-theme-light="assets/logo-open-bearing-lite.svg" data-theme-dark="assets/logo-open-bearing-dark.svg"><span>Frenzy Works</span></a>
+      <div class="site-header-tools">
+        <nav aria-label="Main navigation"><a href="#workbench">Workbench</a><a href="#community">Community</a></nav>
+        <label class="theme-switch" hidden>Theme
+          <select data-theme-select><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+      </div>
+    </header>
+    <main class="flow">
+      <div class="story">
+        <section class="hero" id="studio" aria-labelledby="studio-title">
+          <div>
+            <p class="kicker">Makerspace · HSR, Bangalore</p>
+            <h1 id="studio-title">Clay, code<br><em>&amp; company.</em></h1>
+            <p class="intro-copy">A shared workbench for people who solder, carve, dye and play. Come for one thing. Get curious about another.</p>
+            <p class="gear-help" id="gear-help" hidden>Tap to spin. Drag to mesh. Use + to add a cog.</p>
+          </div>
+        </section>
+        <section class="practices" id="workbench" aria-labelledby="practice-title">
+          <h2 id="practice-title">On the workbench</h2>
+          <dl class="disciplines">
+            <div><dt>Electronics &amp; computing</dt><dd>Circuits, 3D printing, IoT and experiments with AI.</dd></div>
+            <div><dt>Material &amp; craft</dt><dd>Natural dyeing, linocut, clay, stained glass and flameworking.</dd></div>
+            <div><dt>Music &amp; sound</dt><dd>Making ocarinas and playing music together.</dd></div>
+          </dl>
+        </section>
+        <section class="community" id="community" aria-labelledby="community-title">
+          <h2 id="community-title">Who made <em>that?</em></h2>
+          <p>A clay ocarina belongs on the pottery bench and in a musician’s hands. Those overlaps are why our makers and music community share a space here in HSR.</p>
+        </section>
+      </div>
+      <div class="gear-rail" aria-label="Interactive cog train">
+        <canvas class="gear-canvas" aria-hidden="true"></canvas>
+        <div class="gear-targets" role="group" aria-label="Movable cogs"></div>
+      </div>
+    </main>
+    <footer class="site-footer"><a href="./" class="footer-name">Frenzy Works</a><span>HSR · Bangalore</span></footer>
+  </div>
+
+  <aside class="gear-dock" aria-label="Cog controls" hidden>
+    <div class="gear-tools">
+      <button class="gear-add" type="button" aria-label="Add a cog" title="Add a cog" aria-expanded="false" aria-controls="add-cog-picker">+</button>
+      <button class="gear-toggle" type="button" aria-expanded="false" aria-controls="gear-panel"><span aria-hidden="true"></span>Cogs</button>
+    </div>
+    <p class="action-status" role="status" hidden></p>
+    <form class="gear-panel add-picker" id="add-cog-picker" aria-labelledby="add-cog-title" hidden>
+      <div class="gear-panel-title"><h2 id="add-cog-title">Add a cog</h2><button class="close-gear" type="button" data-close-add aria-label="Close add cog picker">×</button></div>
+      <div class="add-picker-options">
+        <label class="gear-select">Material<select name="cog-material"></select></label>
+        <canvas class="add-preview" width="144" height="144" aria-hidden="true"></canvas>
+      </div>
+      <fieldset class="gear-sizes">
+        <legend>Size</legend>
+        <label><input type="radio" name="cog-size" value="7"><span>Small</span></label>
+        <label><input type="radio" name="cog-size" value="10" checked><span>Medium</span></label>
+        <label><input type="radio" name="cog-size" value="14"><span>Large</span></label>
+      </fieldset>
+      <p class="add-error" role="alert"></p>
+      <button class="add-confirm" type="submit">Add cog</button>
+    </form>
+    <div class="gear-panel" id="gear-panel" hidden>
+      <div class="gear-panel-title"><h2>Move cogs</h2><button class="close-gear" type="button" aria-label="Close cog controls">×</button></div>
+      <label class="gear-select">Selected cog<select data-material></select></label>
+      <p class="gear-status" role="status"></p>
+      <div class="gear-nudge" role="group" aria-label="Nudge selected cog">
+        <button type="button" data-nudge="-1,0" aria-label="Nudge left">←</button><button type="button" data-nudge="0,-1" aria-label="Nudge up">↑</button><button type="button" data-nudge="0,1" aria-label="Nudge down">↓</button><button type="button" data-nudge="1,0" aria-label="Nudge right">→</button>
+      </div>
+      <div class="gear-actions">
+        <button type="button" data-drive>Spin cogs</button>
+        <button type="button" data-led aria-pressed="false"><span aria-hidden="true" class="led-indicator"></span>Circuit LEDs <span aria-hidden="true" data-led-state>off</span></button>
+        <button type="button" data-motion aria-pressed="true">Animation</button>
+        <button type="button" data-reset>Reset</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

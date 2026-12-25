@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfdfc">
+  <title>Compass-cog logo options — Frenzy Works</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap');
+
+    :root {
+      --display: "Bricolage Grotesque", Arial, sans-serif;
+      --mono: "IBM Plex Mono", monospace;
+      background: var(--paper);
+      color: var(--ink);
+      font: 100% var(--display);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, p { margin: 0; }
+    img { display: block; max-width: 100%; }
+
+    .board {
+      width: min(100% - clamp(2rem, 9vw, 9rem), 78rem);
+      margin: 0 auto 4rem;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .75rem 1.25rem;
+      border-bottom: 1px solid var(--hairline);
+      padding-block: 1rem;
+      font-size: .9rem;
+    }
+
+    .masthead-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    a { color: var(--marine-blue); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .13em; }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .masthead strong { font-weight: 800; }
+
+    .intro { padding-block: clamp(2rem, 5.5vw, 4.5rem) clamp(1.75rem, 4.5vw, 3.75rem); }
+    h1 { font-size: clamp(2.65rem, 6.5vw, 6.85rem); line-height: .94; letter-spacing: -.065em; font-weight: 800; }
+    .intro p { margin-top: 1rem; font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.4; max-width: 48ch; color: var(--muted); }
+
+    .marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 2.7vw, 2.3rem); }
+    article { display: grid; grid-template-rows: auto 1fr auto auto; min-width: 0; }
+
+    .specimen {
+      --stock: #e9dfc4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.25rem, 1.8vw, 1.3rem);
+      min-height: clamp(11rem, 21vw, 17.5rem);
+      padding: .65rem;
+      border: 1px solid var(--border);
+      background: var(--stock);
+      color: #171918;
+    }
+
+    article[aria-labelledby="open-bearing"] .specimen { --stock: #fff; }
+    article[aria-labelledby="lead-tooth"] .specimen { --stock: #e0e7dc; }
+
+    .specimen img {
+      flex: 0 1 42%;
+      width: 42%;
+      max-width: 9rem;
+      height: auto;
+    }
+
+    .wordmark {
+      font-size: clamp(1.48rem, 3.4vw, 3.7rem);
+      line-height: .81;
+      letter-spacing: -.078em;
+      font-weight: 800;
+    }
+
+    .option-info { padding: 1rem 0; }
+    h2 { font-size: clamp(1.55rem, 2.4vw, 2.25rem); letter-spacing: -.05em; line-height: 1.1; }
+    .option-info p { margin-top: .5rem; font-size: 1rem; line-height: 1.45; color: var(--muted); }
+
+    .scale-checks {
+      display: flex;
+      align-items: center;
+      column-gap: .8rem;
+      row-gap: .65rem;
+      flex-wrap: wrap;
+      min-height: 4.25rem;
+      border-block: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: .6rem .35rem;
+    }
+
+    .scale { display: flex; align-items: center; gap: .4rem; font: .74rem var(--mono); }
+    .scale img {
+      box-sizing: content-box;
+      flex: none;
+      padding: 3px;
+      background: #fcfdfc;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .scale + .scale { margin-left: auto; }
+    .downloads { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; padding-top: .65rem; font-weight: 700; font-size: .875rem; }
+    .downloads a { display: flex; align-items: center; min-height: 2.75rem; }
+
+    @media (max-width: 690px) {
+      .marks { grid-template-columns: 1fr; row-gap: 2.5rem; }
+      .specimen { gap: 1rem; min-height: clamp(12rem, 44vw, 18rem); }
+      .wordmark { font-size: clamp(2.2rem, 8vw, 3.7rem); }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <header class="masthead">
+      <strong>Frenzy Works</strong>
+      <div class="masthead-actions">
+        <a href="./">Back to the studio</a>
+        <label class="theme-switch">Theme
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Compass-cog logos</h1>
+        <p>Three marks for a makerspace that sends you in a new direction. Compare each with the wordmark, at 24 pixels, and in one ink.</p>
+      </div>
+      <div class="marks">
+        <article aria-labelledby="north-cut">
+          <div class="specimen">
+            <img src="assets/logo-north-cut.svg" alt="Dark eight-tooth cog with an off-axis compass cut through it and a mustard center pin" width="128" height="128">
+            <span class="wordmark">Frenzy<br>Works</span>
+          </div>
+          <div class="option-info">
+            <h2 id="north-cut">North Cut</h2>
+            <p>A four-point compass punched out of a solid eight-tooth gear.</p>
+          </div>
+          <div class="scale-checks">
+            <span class="scale"><img src="assets/logo-north-cut.svg" alt="" width="24" height="24">24 px</span>
+            <span class="scale"><img src="assets/logo-north-cut-carbon.svg" alt="" width="44" height="44">One ink</span>
+          </div>
+          <div class="downloads">
+            <a href="assets/logo-north-cut.svg" download aria-label="Download North Cut color SVG">Color SVG</a>
+            <a href="assets/logo-north-cut-carbon.svg" download aria-label="Download North Cut one-ink SVG">One-ink SVG</a>
+          </div>
+        </article>
+        <article aria-labelledby="open-bearing">
+          <div class="specimen">
+            <img src="assets/logo-open-bearing-lite.svg" alt="Slim black five-tooth rim with a marine blue compass needle pointing through its opening" width="128" height="128">
+            <span class="wordmark">Frenzy<br>Works</span>
+          </div>
+          <div class="option-info">
+            <h2 id="open-bearing">Open Bearing</h2>
+            <p>A marine blue needle points through a break in a slim five-tooth rim.</p>
+          </div>
+          <div class="scale-checks">
+            <span class="scale"><img src="assets/logo-open-bearing-lite.svg" alt="" width="24" height="24">24 px</span>
+            <span class="scale"><img src="assets/logo-open-bearing-lite-carbon.svg" alt="" width="44" height="44">One ink</span>
+          </div>
+          <div class="downloads">
+            <a href="assets/logo-open-bearing-lite.svg" download aria-label="Download Open Bearing color SVG">Color SVG</a>
+            <a href="assets/logo-open-bearing-lite-carbon.svg" download aria-label="Download Open Bearing one-ink SVG">One-ink SVG</a>
+          </div>
+        </article>
+        <article aria-labelledby="lead-tooth">
+          <div class="specimen">
+            <img src="assets/logo-lead-tooth.svg" alt="A six-tooth cog with a needle lined up with its longest tooth, with a small sage inset" width="128" height="128">
+            <span class="wordmark">Frenzy<br>Works</span>
+          </div>
+          <div class="option-info">
+            <h2 id="lead-tooth">Lead Tooth</h2>
+            <p>The compass needle lines up with one extended tooth to give the whole cog a direction.</p>
+          </div>
+          <div class="scale-checks">
+            <span class="scale"><img src="assets/logo-lead-tooth.svg" alt="" width="24" height="24">24 px</span>
+            <span class="scale"><img src="assets/logo-lead-tooth-carbon.svg" alt="" width="44" height="44">One ink</span>
+          </div>
+          <div class="downloads">
+            <a href="assets/logo-lead-tooth.svg" download aria-label="Download Lead Tooth color SVG">Color SVG</a>
+            <a href="assets/logo-lead-tooth-carbon.svg" download aria-label="Download Lead Tooth one-ink SVG">One-ink SVG</a>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
