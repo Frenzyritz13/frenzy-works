@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>Open Bearing</title>
+  <desc>A split five-tooth cog with an off-axis compass needle.</desc>
+  <path fill="#f0f7f6" d="M110.74 59.09 A47 47 0 0 1 109.97 73.77 L116.87 79.16 A55 55 0 0 1 111.63 91.50 L102.96 90.28 A47 47 0 0 1 79.30 108.44 L78.24 117.13 A55 55 0 0 1 64.96 118.99 L61.54 110.94 A47 47 0 0 1 33.79 100.00 L25.79 103.56 A55 55 0 0 1 17.36 93.15 L22.50 86.07 A47 47 0 0 1 17.58 56.65 L10.41 51.63 A55 55 0 0 1 14.99 39.03 L23.71 39.79 A47 47 0 0 1 46.39 20.42 L47.00 11.69 A55 55 0 0 1 60.16 9.13 L64.00 17.00 A47 47 0 0 1 77.74 19.05 L74.53 29.57 A36 36 0 1 0 99.80 60.24Z"/>
+  <g transform="translate(62 64) rotate(49)">
+    <path fill="#a0deeb" d="M0-53 10 0H-10Z"/>
+    <path fill="#f0f7f6" d="M9 5 0 28-9 5Z"/>
+  </g>
+</svg>

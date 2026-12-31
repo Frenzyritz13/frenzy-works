@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>Lead Tooth</title>
+  <desc>Six-tooth cog with one extended tooth on the same axis as its compass needle.</desc>
+  <path fill="#252723" fill-rule="evenodd" d="M36.21 41.23L43.16 35.86L48.52 7.90L66.37 30.07L75.03 31.55L83.15 34.88L92.07 27.42L107.53 43.43L99.77 52.09L102.81 60.32L103.99 69.02L114.91 73.02L108.78 94.41L97.39 92.02L91.79 98.77L84.84 104.14L86.84 115.60L65.25 120.98L61.63 109.93L52.97 108.45L44.85 105.12L35.93 112.58L20.47 96.57L28.23 87.91L25.19 79.68L24.01 70.98L13.09 66.98L19.22 45.59L30.61 47.98ZM92 70a28 28 0 1 0 -56 0a28 28 0 1 0 56 0Z"/>
+  <g transform="translate(64 70) rotate(-14)">
+    <path fill="#252723" fill-rule="evenodd" d="M0.00 -35.00L13.00 1.00L0.00 22.00L-13.00 1.00ZM3.7 0a3.7 3.7 0 1 0 -7.4 0a3.7 3.7 0 1 0 7.4 0Z"/>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fcfdfc, #101719);
+  --ink: light-dark(#181d1d, #f0f7f6);
+  --muted: light-dark(#485859, #bacdce);
+  --hairline: light-dark(#e0e6e5, #39484d);
+  --border: light-dark(#6c7e80, #829da1);
+  --marine: light-dark(#132e33, #e6f4f4);
+  --marine-blue: light-dark(#21586a, #a0deeb);
+  --mineral: #f2c644;
+  --surface: light-dark(#f2f6f5, #19272b);
+  --selection: light-dark(#e3efed, #24464e);
+  --focus: light-dark(#125c70, #ffe19a);
+  --action: light-dark(#132e33, #b9e9f0);
+  --action-hover: light-dark(#21586a, #d8f6fa);
+  --on-action: light-dark(#ffffff, #132e33);
+  --error: light-dark(#8a3a24, #ffbb9f);
+  --shadow: light-dark(#132e331c, #00000080);
+  --type: "Bricolage Grotesque", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  background: var(--paper);
+  color: var(--ink);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+[hidden] { display: none !important; }
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--marine);
+  white-space: nowrap;
+  font: 500 .77rem/1.3 var(--mono);
+}
+.theme-switch select {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --paper: Canvas;
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --hairline: ButtonBorder;
+    --border: ButtonBorder;
+    --marine: CanvasText;
+    --marine-blue: LinkText;
+    --focus: Highlight;
+    --surface: Canvas;
+    --selection: Canvas;
+    --action: ButtonFace;
+    --action-hover: ButtonFace;
+    --on-action: ButtonText;
+    --error: CanvasText;
+  }
+  :focus-visible { outline-color: Highlight; }
+}
