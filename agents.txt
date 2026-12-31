@@ -1,0 +1,40 @@
+Frenzy Works
+Public reference for people and assistants
+
+Frenzy Works is a community makerspace in HSR Layout, Bengaluru, India.
+Electronics, craft and music share a workbench. Makers learn by trying
+things, teaching each other and working across disciplines.
+
+About Frenzy Works
+  /the-nudge.html
+  The Nudge explains the studio's approach to making and learning.
+  /the-nudge.html#practice       Return to practise using shared tools, with
+                                 access based on available subscriptions.
+  /the-nudge.html#facilitators   Space for facilitators, artists and experts
+                                 to experiment without a minimum sign-up target.
+  /the-nudge.html#nudges         Low-commitment ways to try unfamiliar things.
+  /the-nudge.html#play           Try a material and ask what happens.
+  /the-nudge.html#crossovers     Explore disciplines from bioscience and IoT
+                                 to traditional and nontraditional art.
+  /the-nudge.html#collaborate    Bring artists and experts together to
+                                 combine their practices.
+
+Visiting and taking part
+  /#workbench    Tools, materials and disciplines at the studio
+  /#events       Public workshops, meetups and music sessions
+  /#community    The studio's community and collaborators
+  /#book         Studio reservation enquiries for authorized community leaders
+
+Where to verify practical details
+  The Nudge and the homepage describe the studio, its community and its
+  booking policy. The organizer's individual event listing is the source
+  for its date, time, venue, price and current registration status.
+  Frenzy Works lists public events at https://luma.com/frenzy.works and
+  https://offlyn.life/h/frenzyworks.
+
+  Studio reservation enquiries from authorized community leaders go to
+  ritvi@frenzy.works. Share the community name, preferred date and time,
+  and proposed activity. Check availability and get confirmation directly
+  from Frenzy Works.
+
+  /llms.txt provides a short Markdown index of these public pages.

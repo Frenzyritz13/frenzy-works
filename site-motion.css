@@ -1,0 +1,28 @@
+:root[data-scroll-mode] {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-scroll-mode="glide"],
+  :root[data-scroll-mode="clockwork"] {
+    scroll-behavior: smooth;
+  }
+
+  :root[data-scroll-mode="glide"] [data-scroll-scene] [data-scroll-art] {
+    translate: 0 calc(var(--scroll-progress, 0) * var(--scroll-travel, 6px) * var(--scroll-sign, 1) * var(--scroll-intensity, .5));
+  }
+
+  :root[data-scroll-mode="clockwork"] [data-scroll-scene] [data-scroll-art] {
+    translate: 0 calc(var(--scroll-progress, 0) * var(--scroll-travel, 9px) * var(--scroll-sign, 1) * var(--scroll-intensity, .5));
+    rotate: calc(var(--scroll-progress, 0) * var(--scroll-tilt, 1deg) * var(--scroll-intensity, .5));
+  }
+
+  :root[data-scroll-mode="clockwork"] [data-scroll-scene] [data-scroll-cog] {
+    /* A stagger shifts this cog's phase along its own scroll scene. */
+    --cog-progress: clamp(-1, calc(var(--scroll-progress, 0) - var(--scroll-stagger, 0)), 1);
+    translate: 0 calc(var(--cog-progress) * var(--scroll-cog-travel, 0px) * var(--scroll-intensity, .5));
+    rotate: calc(var(--cog-progress) * var(--scroll-turn, 24deg) * var(--scroll-speed, 1) * var(--scroll-intensity, .5));
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+}

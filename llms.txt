@@ -1,0 +1,28 @@
+# Frenzy Works
+
+> Frenzy Works is a community makerspace in HSR Layout, Bengaluru, India. Makers share a workbench across electronics, craft and music, and learn through play, practice and exchange.
+
+The Frenzy Works site describes the studio and its booking policy. The organizer's individual public event listing gives the current date, time, venue, price and registration status. Studio reservation enquiries are for authorized community leaders. They can email ritvi@frenzy.works with their community name, preferred date and time, and proposed activity, then check availability and get confirmation directly from Frenzy Works.
+
+## About
+
+- [The Nudge](/the-nudge.html): The purpose of Frenzy Works and how its community learns by making.
+- [The practice](/the-nudge.html#practice): Return to practise with shared tools, with access based on available creative subscriptions.
+- [Facilitators](/the-nudge.html#facilitators): Space for facilitators, artists and experts to experiment without a minimum sign-up target.
+- [Nudges](/the-nudge.html#nudges): Low-commitment ways to try a different material, tool or idea.
+- [Play](/the-nudge.html#play): Explore a medium, try things and ask what happens.
+- [Crossovers](/the-nudge.html#crossovers): Ideas can come from bioscience, IoT, traditional and nontraditional art, and any other practice.
+- [Collaborate](/the-nudge.html#collaborate): Artists and experts meet and combine their practices.
+
+## Visiting and taking part
+
+- [Frenzy Works homepage](/): An introduction to the makerspace in HSR Layout.
+- [On the workbench](/#workbench): Electronics and computing, material and craft, and music and sound.
+- [Upcoming events](/#events): Starting point for workshops, maker meetups and music sessions.
+- [Community](/#community): Makers and collaborating communities.
+- [Book the space](/#book): The studio's enquiry process for authorized community leaders.
+
+## Event listings
+
+- [Frenzy Works Experiences on Luma](https://luma.com/frenzy.works): Public events published on the Frenzy Works calendar.
+- [Frenzy Works on Offlyn](https://offlyn.life/h/frenzyworks): Public events from the verified Frenzy Works host profile.
