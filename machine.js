@@ -23,6 +23,8 @@
   const motion = dock.querySelector('[data-motion]');
   const readout = dock.querySelector('.gear-status');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const simpleScroll = () => preference.matches || root.dataset.scrollMode === 'simple';
   const turn = Math.PI * 2;
   const materials = [
     ['Oak compass','oak',13,'compass'],
@@ -45,7 +47,8 @@
 
   let width=0,height=0,unit=0,viewHeight=0;
   let gears=[],driver,selected,drag,train,lastAdded;
-  let frame=0,lastTime=0,leds=false,active=false,animation=!preference.matches;
+  let frame=0,lastTime=0,leds=false,active=false;
+  let animationRequested=true,animation=!simpleScroll(),lastScrollY=scrollY;
   let noticeTimer=0;
   let markerColor,markerBackground;
   const renderGear = createGearMaterialRenderer(()=>{
@@ -85,7 +88,7 @@
     const centers=[.44,.64,.51,.35,.56,.69,.57,.36,.53,.62,.47,.34,.59,.65,.42];
     const loose=new Set([4,9,14,20,27]);
     gears=[];
-    for(let i=0;i<58;i++){
+    for(let i=0;i<Math.ceil(height/(unit*7));i++){
       const gear=gearFrom(materials[i%materials.length]), previous=gears.at(-1);
       const target=bound(gear,width*centers[i%centers.length],padding(gear));
       gear.x=target.x;gear.y=padding(gear)+11;
@@ -322,6 +325,23 @@
       gear.angle=(gear.angle+amount*driver.teeth/gear.teeth*direction)%turn;
     }
   }
+
+  function turnOnScroll() {
+    const delta=clamp(scrollY-lastScrollY,-45,45);
+    lastScrollY=scrollY;
+    if(!delta||drag||!animation||root.dataset.scrollMode!=='clockwork')return;
+    const intensity=Number(root.style.getPropertyValue('--scroll-intensity'))||.5;
+    const movement=delta*intensity*.004;
+    const rotated=new Set();
+    for(const cog of gears){
+      if(rotated.has(cog))continue;
+      const group=getTrain(cog);
+      for(const [gear,direction] of group.directions){
+        rotated.add(gear);
+        if(!group.jammed)gear.angle=(gear.angle+movement*direction*10/gear.teeth)%turn;
+      }
+    }
+  }
   function scrollSpeed() {
     if(!drag?.moved)return 0;
     const edge=55,y=drag.clientY;
@@ -337,6 +357,7 @@
     const delta=lastTime?Math.min(now-lastTime,34):16;
     const speed=scrollSpeed();
     if(speed){window.scrollBy({top:speed,behavior:'instant'});moveToPointer();}
+    turnOnScroll();
     const railRect=rail.getBoundingClientRect();
     const visible=railRect.top<innerHeight&&railRect.bottom>0;
     if(active&&visible)rotate(delta*.00105);
@@ -489,9 +510,20 @@
     schedule();
   }
   led.addEventListener('click',()=>toggleLights(!leds));
-  function setAnimation(on) { animation=on;active=false;updateControls();schedule(); }
-  motion.addEventListener('click',()=>setAnimation(!animation));
-  preference.addEventListener('change',event=>setAnimation(!event.matches));
+  function syncAnimation() {
+    const next=animationRequested&&!simpleScroll();
+    if(animation!==next)active=false;
+    animation=next;
+    motion.disabled=simpleScroll();
+    lastScrollY=scrollY;
+    updateControls();schedule();
+  }
+  motion.addEventListener('click',()=>{
+    animationRequested=!animationRequested;
+    syncAnimation();
+  });
+  preference.addEventListener('change',syncAnimation);
+  window.addEventListener('frenzy:motionchange',syncAnimation);
   dock.querySelector('[data-reset]').addEventListener('click',()=>{
     active=false;drag=null;lastAdded=null;notice.hidden=true;
     toggleLights(false);buildRail();renderGear.clearCache();schedule();
@@ -503,6 +535,7 @@
   matchMedia('(forced-colors: active)').addEventListener('change',updateMarkerColors);
   updateMarkerColors();
   resize();
+  syncAnimation();
   new ResizeObserver(resize).observe(rail);
   dock.hidden=false;
   document.querySelector('#gear-help').hidden=false;
